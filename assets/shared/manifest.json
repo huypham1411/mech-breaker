@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "author": "Antigravity (Gemini)",
+  "coordinate_space": "threejs_yup_zfront",
+  "material_channels": ["primary", "primaryAlt", "secondary", "accent", "gold", "frame", "glow"],
+  "kitbash": [
+    {
+      "id": "armor_plate",
+      "file": "kitbash/armor_plate.glb",
+      "tris": 1826,
+      "bytes": 50012,
+      "size": [0.436, 0.336, 0.123],
+      "origin": "mount_face_z0_front_plus_z"
+    },
+    {
+      "id": "wedge_fin",
+      "file": "kitbash/wedge_fin.glb",
+      "tris": 864,
+      "bytes": 27524,
+      "size": [0.1, 0.423, 0.618],
+      "origin": "mount_face_z0_front_plus_z"
+    },
+    {
+      "id": "thruster",
+      "file": "kitbash/thruster.glb",
+      "tris": 2880,
+      "bytes": 83580,
+      "size": [0.32, 0.32, 0.28],
+      "origin": "mount_face_z0_front_plus_z"
+    },
+    {
+      "id": "missile_pod",
+      "file": "kitbash/missile_pod.glb",
+      "tris": 4364,
+      "bytes": 120064,
+      "size": [0.415, 0.414, 0.342],
+      "origin": "mount_face_z0_front_plus_z"
+    },
+    {
+      "id": "energy_core",
+      "file": "kitbash/energy_core.glb",
+      "tris": 2164,
+      "bytes": 61696,
+      "size": [0.364, 0.345, 0.135],
+      "origin": "mount_face_z0_front_plus_z"
+    },
+    {
+      "id": "v_antenna",
+      "file": "kitbash/v_antenna.glb",
+      "tris": 1428,
+      "bytes": 40396,
+      "size": [0.722, 0.294, 0.09],
+      "origin": "mount_face_z0_front_plus_z"
+    },
+    {
+      "id": "twin_cannon",
+      "file": "kitbash/twin_cannon.glb",
+      "tris": 2786,
+      "bytes": 79708,
+      "size": [0.285, 0.252, 0.85],
+      "origin": "mount_face_z0_front_plus_z"
+    },
+    {
+      "id": "sensor_visor",
+      "file": "kitbash/sensor_visor.glb",
+      "tris": 1188,
+      "bytes": 34456,
+      "size": [0.373, 0.288, 0.22],
+      "origin": "mount_face_z0_front_plus_z"
+    },
+    {
+      "id": "piston",
+      "file": "kitbash/piston.glb",
+      "tris": 1992,
+      "bytes": 54544,
+      "size": [0.174, 0.52, 0.147],
+      "origin": "mount_face_z0_front_plus_z"
+    },
+    {
+      "id": "hex_shield",
+      "file": "kitbash/hex_shield.glb",
+      "tris": 2388,
+      "bytes": 66832,
+      "size": [0.538, 0.76, 0.153],
+      "origin": "mount_face_z0_front_plus_z"
+    }
+  ],
+  "props": [
+    {
+      "id": "launch_pad",
+      "file": "props/launch_pad.glb",
+      "tris": 2140,
+      "bytes": 58364,
+      "size": [3.575, 0.08, 3.575],
+      "bounds_y": [0.0, 0.08],
+      "max_radius": 1.788,
+      "origin": "floor_y0"
+    },
+    {
+      "id": "gantry_tower",
+      "file": "props/gantry_tower.glb",
+      "tris": 4228,
+      "bytes": 114652,
+      "size": [0.76, 6.2, 1.46],
+      "bounds_y": [0.0, 6.2],
+      "origin": "floor_y0"
+    },
+    {
+      "id": "hangar_crates",
+      "file": "props/hangar_crates.glb",
+      "tris": 2628,
+      "bytes": 81444,
+      "size": [1.462, 1.03, 0.927],
+      "bounds_y": [0.0, 1.03],
+      "origin": "floor_y0"
+    },
+    {
+      "id": "weapon_rack",
+      "file": "props/weapon_rack.glb",
+      "tris": 3640,
+      "bytes": 98740,
+      "size": [1.84, 2.24, 0.78],
+      "bounds_y": [0.0, 2.24],
+      "origin": "floor_y0"
+    },
+    {
+      "id": "arena_cover",
+      "file": "props/arena_cover.glb",
+      "tris": 3398,
+      "bytes": 102540,
+      "size": [2.86, 2.237, 1.079],
+      "bounds_y": [0.0, 2.237],
+      "origin": "floor_y0"
+    },
+    {
+      "id": "arena_wall",
+      "file": "props/arena_wall.glb",
+      "tris": 2304,
+      "bytes": 66804,
+      "size": [6.0, 3.8, 0.9],
+      "bounds_y": [0.0, 3.8],
+      "origin": "floor_y0"
+    }
+  ],
+  "textures": [
+    {
+      "id": "armor_roughness",
+      "file": "textures/armor_roughness.png",
+      "size": [512, 512],
+      "bytes": 181527,
+      "seamless": true,
+      "mean": 0.75
+    },
+    {
+      "id": "deck_albedo",
+      "file": "textures/deck_albedo.png",
+      "size": [1024, 1024],
+      "bytes": 575327,
+      "seamless": true
+    },
+    {
+      "id": "deck_roughness",
+      "file": "textures/deck_roughness.png",
+      "size": [1024, 1024],
+      "bytes": 319055,
+      "seamless": true,
+      "mean": 0.5882
+    }
+  ]
+}

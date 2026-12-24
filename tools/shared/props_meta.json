@@ -1,0 +1,128 @@
+[
+  {
+    "id": "launch_pad",
+    "file": "props/launch_pad.glb",
+    "tris": 2140,
+    "bytes": 58364,
+    "size": [
+      3.575,
+      0.08,
+      3.575
+    ],
+    "bounds_min": [
+      -1.788,
+      0.0,
+      -1.788
+    ],
+    "bounds_max": [
+      1.788,
+      0.08,
+      1.788
+    ]
+  },
+  {
+    "id": "gantry_tower",
+    "file": "props/gantry_tower.glb",
+    "tris": 4228,
+    "bytes": 114652,
+    "size": [
+      0.76,
+      6.2,
+      1.46
+    ],
+    "bounds_min": [
+      -0.38,
+      0.0,
+      -0.42
+    ],
+    "bounds_max": [
+      0.38,
+      6.2,
+      1.04
+    ]
+  },
+  {
+    "id": "hangar_crates",
+    "file": "props/hangar_crates.glb",
+    "tris": 2628,
+    "bytes": 81444,
+    "size": [
+      1.462,
+      1.03,
+      0.927
+    ],
+    "bounds_min": [
+      -0.707,
+      0.0,
+      -0.476
+    ],
+    "bounds_max": [
+      0.755,
+      1.03,
+      0.451
+    ]
+  },
+  {
+    "id": "weapon_rack",
+    "file": "props/weapon_rack.glb",
+    "tris": 3640,
+    "bytes": 98740,
+    "size": [
+      1.84,
+      2.24,
+      0.78
+    ],
+    "bounds_min": [
+      -0.92,
+      0.0,
+      -0.38
+    ],
+    "bounds_max": [
+      0.92,
+      2.24,
+      0.4
+    ]
+  },
+  {
+    "id": "arena_cover",
+    "file": "props/arena_cover.glb",
+    "tris": 3398,
+    "bytes": 102540,
+    "size": [
+      2.86,
+      2.237,
+      1.079
+    ],
+    "bounds_min": [
+      -1.43,
+      0.0,
+      -0.54
+    ],
+    "bounds_max": [
+      1.43,
+      2.237,
+      0.539
+    ]
+  },
+  {
+    "id": "arena_wall",
+    "file": "props/arena_wall.glb",
+    "tris": 2304,
+    "bytes": 66804,
+    "size": [
+      6.0,
+      3.8,
+      0.9
+    ],
+    "bounds_min": [
+      -3.0,
+      0.0,
+      -0.45
+    ],
+    "bounds_max": [
+      3.0,
+      3.8,
+      0.45
+    ]
+  }
+]

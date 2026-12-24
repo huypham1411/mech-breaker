@@ -1,0 +1,36 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Halcyon: thử cơ chế biến hình</title>
+<style>body{margin:0;background:#dfe3e7;font:15px system-ui;color:#1b1d22;overflow:hidden}canvas{display:block;touch-action:none}
+#ui{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;background:#ffffffe0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:inherit;min-height:40px;padding:0 14px;border:1px solid #9aa2ab;background:#fff;border-radius:6px;cursor:pointer}button[aria-pressed=true]{background:#8e1420;color:#fff;border-color:#8e1420}
+#t{flex:1 1 200px;accent-color:#8e1420}#s{flex:1 1 100%;margin:0}body.bare #ui{display:none}</style>
+<script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+<div id="ui"><p id="s" aria-live="polite"></p><span id="b" style="display:flex;gap:8px;flex-wrap:wrap"></span><input id="t" type="range" min="0" max="1" step="0.001" value="1" aria-label="Tua quá trình biến hình"></div>
+<script type="module">
+import * as THREE from "three"; import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { Fold, FORMS, NAMES, route, sample } from "./fold.js";
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.shadowMap.enabled = true; document.body.prepend(r.domElement);
+const sc = new THREE.Scene(); sc.background = new THREE.Color(0xdfe3e7);
+sc.add(new THREE.HemisphereLight(0xffffff, 0x8a9098, 2.2)); const sun = new THREE.DirectionalLight(0xffffff, 3); sun.position.set(4, 7, 5); sun.castShadow = true;
+Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 }); sun.shadow.mapSize.set(2048, 2048); sc.add(sun);
+const fl = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.22 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; sc.add(fl);
+const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 60); cam.position.set(4.5, 3.4, 8); const oc = new OrbitControls(cam, r.domElement); oc.target.set(0, 1.5, 0);
+const m = new Fold(); sc.add(m.root);
+const size = () => { r.setSize(innerWidth, innerHeight); r.setPixelRatio(devicePixelRatio); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }; addEventListener("resize", size); size();
+let from = "robot", to = "robot", keys = route("robot", "robot"), u = 1, play = false; const $ = (i) => document.getElementById(i);
+let next = null; const go = (id) => { if (play) { next = id; return; } if (id === to && u >= 1) return; if (id === to) { play = true; return; } from = to; to = id; keys = route(from, to); u = 0; play = true; paint(); };
+for (const id in FORMS) { const b = document.createElement("button"); b.textContent = NAMES[id]; b.dataset.id = id; b.onclick = () => go(id); $("b").append(b); }
+const paint = () => document.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.id === to));
+$("t").oninput = (e) => { play = false; u = +e.target.value; };
+paint(); let last = performance.now();
+r.setAnimationLoop((n) => { const dt = Math.min(0.05, (n - last) / 1000); last = n; if (window.hold) return;
+  if (play) { u += dt / keys.reduce((s, k) => s + k.dur, 0) / 1.3; if (u >= 1) { u = 1; play = false; if (next) { const q = next; next = null; go(q); } } $("t").value = u; }
+  const s = sample(keys, u); m.pose(s.pose); $("s").textContent = u >= 1 ? NAMES[to] : `${NAMES[from]} sang ${NAMES[to].toLowerCase()}, bước ${s.index}/${keys.length - 1}: ${s.label}`; oc.update(); r.render(sc, cam); });
+Object.assign(window, { P: { THREE, m, sc, cam, r, route, sample, FORMS, NAMES, oc } });
+</script></html>

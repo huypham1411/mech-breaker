@@ -1,0 +1,12 @@
+# Old reference pictures and superseded blocks: never publish
+assets/blueprints/*_6view.jpg
+assets/blueprints/*_concept.jpg
+.claude_prompt.txt
+assets/shared/kitbash/v_antenna.glb
+tools/shared/build_kitbash.py
+# Working notes between the two assistants
+docs/
+.env*
+.vercel/
+node_modules/
+__pycache__/

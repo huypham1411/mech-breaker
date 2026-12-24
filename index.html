@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>MECH BREAKER STUDIO — 3D Modular &amp; Kitbash Builder</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="studio-layout">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">MB</div>
+        <div>
+          <h1>MECH BREAKER STUDIO</h1>
+          <span class="sub">6 góc nhìn • Modular Parts • Custom Block Kitbash</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="preset-group">
+          <span id="preset-list" style="display:contents"></span>
+          <button class="chip-btn accent" id="btn-random">🎲 Mix ngẫu nhiên</button>
+          <button class="chip-btn" id="btn-scratch">🧱 Khung trống</button>
+        </div>
+
+        <div class="io-group">
+          <button class="tool-btn icon" id="btn-undo" title="Hoàn tác (Ctrl+Z)">↶</button>
+          <button class="tool-btn icon" id="btn-redo" title="Làm lại (Ctrl+Y)">↷</button>
+          <button class="tool-btn" id="btn-blueprint">📐 Ảnh 6 góc</button>
+          <button class="tool-btn" id="btn-save-json">💾 Lưu JSON</button>
+          <label class="tool-btn">
+            📂 Mở JSON
+            <input type="file" id="input-load-json" accept=".json" hidden />
+          </label>
+          <button class="tool-btn primary" id="btn-export-glb">⬇ Xuất .GLB</button>
+          <button class="tool-btn arena-btn" id="btn-arena">⚔ Test Arena</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- 3D Viewport -->
+      <div class="viewport-wrap">
+        <canvas id="three-canvas"></canvas>
+        <div id="model-loading" class="model-loading">Đang tải model</div>
+
+        <!-- 6-View Blueprint Reference Overlay -->
+        <div id="ref-overlay" class="ref-overlay hidden"></div>
+
+        <!-- 6-View Camera Bar -->
+        <div class="hud-top-left">
+          <div class="hud-label">6 GÓC NHÌN CHUẨN (CAMERA SNAP)</div>
+          <div class="cam-bar">
+            <button class="cam-btn active" data-view="hero">3/4 Hero</button>
+            <button class="cam-btn" data-view="front">Front</button>
+            <button class="cam-btn" data-view="back">Back</button>
+            <button class="cam-btn" data-view="left">Left</button>
+            <button class="cam-btn" data-view="right">Right</button>
+            <button class="cam-btn" data-view="top">Top</button>
+            <button class="cam-btn" id="btn-ref-overlay" title="Đè ảnh 6 góc để đối chiếu trực tiếp">👁 Đối chiếu Ref</button>
+          </div>
+          <div id="ref-opacity-row" class="ref-opacity-row hidden">
+            <span>Độ mờ ảnh Ref</span>
+            <input type="range" id="ref-opacity" min="0.1" max="0.85" step="0.05" value="0.40" />
+          </div>
+        </div>
+
+        <div id="xf-panel" class="xf-panel hidden"></div>
+
+        <!-- Pose & Turntable Bar -->
+        <div class="hud-bottom-left">
+          <div class="pose-bar">
+            <button class="cam-btn active" data-pose="idle">Idle</button>
+            <button class="cam-btn" data-pose="combat">Combat</button>
+            <button class="cam-btn" data-pose="boost">Flight Boost</button>
+            <button class="cam-btn xf-btn hidden" id="btn-xf">✈ Biến hình</button>
+            <button class="cam-btn hidden" id="btn-xf-edit">Chỉnh biến hình</button>
+            <button class="cam-btn" id="btn-turntable">🔄 Xoay 360°</button>
+          </div>
+        </div>
+
+        <!-- Stats HUD -->
+        <div class="hud-stats">
+          <div class="hud-label">CHỈ SỐ MECH HIỆN TẠI</div>
+          <div id="stats-bars"></div>
+        </div>
+
+        <!-- Mini Blueprint PiP -->
+        <div class="blueprint-pip" id="blueprint-pip">
+          <div class="pip-header">
+            <span id="pip-title">6 góc nhìn: VK-01 SIGRUN</span>
+            <button id="pip-expand" title="Phóng to">⤢</button>
+          </div>
+          <img id="pip-img" src="/assets/blueprints/valkyrie_sheet.jpg" alt="6-View Blueprint" />
+        </div>
+      </div>
+
+      <!-- Right Inspector Sidebar -->
+      <aside class="inspector">
+        <div class="inspector-tabs">
+          <button class="tab-btn active" data-tab="parts">⚙ Bộ phận</button>
+          <button class="tab-btn" data-tab="pilot">👤 Pilot</button>
+          <button class="tab-btn" data-tab="kitbash">🧱 Tự Build Khối</button>
+          <button class="tab-btn" data-tab="paint">🎨 Sơn &amp; Vật liệu</button>
+        </div>
+
+        <!-- TAB 1: MODULAR PARTS -->
+        <div id="tab-parts" class="tab-content active">
+          <p class="hint">Tách riêng và lắp lẫn bất kỳ bộ phận nào giữa các mẫu Mech (hoặc tháo rời thành <strong>None</strong> để tự build bằng khối).</p>
+          <div id="parts-list" class="parts-list"></div>
+        </div>
+
+        <!-- TAB 2: CUSTOM BLOCK KITBASHER -->
+        <div class="tab-content" id="tab-pilot">
+          <div class="part-card"><div class="part-card-head"><span>Tên pilot</span><button class="chip-btn" id="btn-pilot-cam">Nhìn pilot</button></div>
+            <input type="text" id="pilot-name" maxlength="18" /></div>
+          <div id="pilot-gear"></div>
+        </div>
+
+        <div id="tab-kitbash" class="tab-content">
+          <p class="hint">Chọn vị trí gắn (Socket) và thêm các khối giáp/vũ khí/động cơ tùy chỉnh, xoay – co giãn – đối xứng trái/phải tự do.</p>
+
+          <div class="kitbash-add-box">
+            <label class="field-label">Gắn lên bộ phận (Parent Socket)</label>
+            <select id="kb-socket">
+              <option value="torso">Torso (Thân)</option>
+              <option value="head">Head (Đầu)</option>
+              <option value="leftArm">Left Arm (Tay trái)</option>
+              <option value="rightArm">Right Arm (Tay phải)</option>
+              <option value="legs">Legs (Chân)</option>
+              <option value="backpack">Backpack (Ba lô)</option>
+              <option value="root">Root (Tự do toàn khung)</option>
+            </select>
+
+            <label class="field-label">Loại khối (Modular Block)</label>
+            <div class="kb-add-row">
+              <select id="kb-type"></select>
+              <button id="btn-add-block" class="primary-small">+ Thêm khối</button>
+            </div>
+            <button id="btn-place-block" class="tool-btn wide">Đặt khối bằng cách click lên thân mech</button>
+            <div id="place-hint" class="hint hidden">Click vào bề mặt giáp để gắn khối. Esc để hủy.</div>
+
+            <div class="kb-add-row" style="margin-top:8px;">
+              <label class="tool-btn" style="width:100%;text-align:center;">
+                📦 Import file .GLB tùy chỉnh vào Socket này
+                <input type="file" id="input-import-glb" accept=".glb,.gltf" hidden />
+              </label>
+            </div>
+            <div class="kb-add-row" style="margin-top:8px;">
+              <label class="tool-btn" style="width:100%;text-align:center;">
+                🖼️ Tạo khối từ ảnh (PNG, JPG, WebP)
+                <input type="file" id="input-import-img" accept="image/png,image/jpeg,image/webp" hidden />
+              </label>
+            </div>
+            <div id="img-panel" class="img-panel hidden">
+              <canvas id="img-preview" width="220" height="220"></canvas>
+              <div class="img-opts">
+                <label>Độ tách nền<input type="range" id="img-tol" min="10" max="160" value="48" /></label>
+                <label>Số lớp nổi<input type="range" id="img-layers" min="1" max="3" value="3" /></label>
+                <label>Độ dày<input type="range" id="img-depth" min="0.03" max="0.4" step="0.01" value="0.1" /></label>
+                <span id="img-note" class="hint"></span>
+                <div class="img-go"><button id="btn-img-add" class="primary-small">Gắn khối</button><button id="btn-img-cancel" class="tool-btn">Hủy</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="gizmo-bar">
+            <button class="cam-btn active" data-gizmo="surface" title="Phím Q">Trượt bề mặt</button>
+            <button class="cam-btn" data-gizmo="translate" title="Phím W">Di chuyển</button>
+            <button class="cam-btn" data-gizmo="rotate" title="Phím E">Xoay</button>
+            <button class="cam-btn" data-gizmo="scale" title="Phím R">Co giãn</button>
+            <button class="cam-btn" id="btn-snap" title="Bước 0.05 / 15° / 0.1">Snap lưới</button>
+          </div>
+          <p class="hint">Click khối trong khung 3D để chọn rồi kéo trực tiếp. Phím tắt Q, W, E, R, Delete.</p>
+
+          <div class="field-label" style="margin-top:12px;">Danh sách khối đã gắn (<span id="kb-count">0</span>)</div>
+          <div id="kb-list" class="kb-list"></div>
+
+          <div id="kb-editor" class="kb-editor hidden">
+            <div class="kb-editor-head">
+              <strong id="kb-edit-title">Chỉnh sửa khối</strong>
+              <div class="kb-editor-actions">
+                <button id="btn-kb-mirror" title="Nhân đôi đối xứng qua trục X">⇄ Mirror X</button>
+                <button id="btn-kb-dup" title="Nhân bản">⧉</button>
+                <button id="btn-kb-del" class="danger" title="Xóa">✕</button>
+              </div>
+            </div>
+
+            <label class="field-label">Kênh màu (Material Slot)</label>
+            <select id="kb-mat">
+              <option value="primary">Primary Armor</option>
+              <option value="primaryAlt">Primary Alt</option>
+              <option value="secondary">Secondary Armor</option>
+              <option value="accent">Accent Trim</option>
+              <option value="gold">Gold Metal</option>
+              <option value="frame">Inner Frame</option>
+              <option value="glow">Emissive Glow</option>
+            </select>
+
+            <div class="slider-group" id="kb-fold">
+              <div class="sg-title">Chuyển động khi biến hình (xoay X / Y / Z độ, đẩy ra)</div>
+              <div class="fold-row"><input type="number" step="5" data-fold="0" /><input type="number" step="5" data-fold="1" /><input type="number" step="5" data-fold="2" /><input type="number" step="0.02" data-fold="3" /></div>
+            </div>
+
+            <div class="slider-group">
+              <div class="sg-title">Vị trí (Position X / Y / Z)</div>
+              <div class="slider-row"><span>X</span><input type="range" id="kb-px" min="-2.2" max="2.2" step="0.02" /><span id="v-px">0</span></div>
+              <div class="slider-row"><span>Y</span><input type="range" id="kb-py" min="-2.2" max="2.5" step="0.02" /><span id="v-py">0</span></div>
+              <div class="slider-row"><span>Z</span><input type="range" id="kb-pz" min="-1.8" max="1.8" step="0.02" /><span id="v-pz">0</span></div>
+            </div>
+
+            <div class="slider-group">
+              <div class="sg-title">Góc xoay (Rotation °)</div>
+              <div class="slider-row"><span>RX</span><input type="range" id="kb-rx" min="-180" max="180" step="5" /><span id="v-rx">0°</span></div>
+              <div class="slider-row"><span>RY</span><input type="range" id="kb-ry" min="-180" max="180" step="5" /><span id="v-ry">0°</span></div>
+              <div class="slider-row"><span>RZ</span><input type="range" id="kb-rz" min="-180" max="180" step="5" /><span id="v-rz">0°</span></div>
+            </div>
+
+            <div class="slider-group">
+              <div class="sg-title">Kích thước (Scale X / Y / Z)</div>
+              <div class="slider-row"><span>SX</span><input type="range" id="kb-sx" min="0.2" max="3.0" step="0.05" /><span id="v-sx">1.0</span></div>
+              <div class="slider-row"><span>SY</span><input type="range" id="kb-sy" min="0.2" max="3.0" step="0.05" /><span id="v-sy">1.0</span></div>
+              <div class="slider-row"><span>SZ</span><input type="range" id="kb-sz" min="0.2" max="3.0" step="0.05" /><span id="v-sz">1.0</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: PAINT & MATERIAL -->
+        <div id="tab-paint" class="tab-content">
+          <div class="field-label">Bảng màu nhanh (Color Presets)</div>
+          <div class="paint-presets" id="paint-presets"></div>
+
+          <div class="field-label" style="margin-top:14px;">Tùy chỉnh 7 kênh màu</div>
+          <div class="color-grid">
+            <label class="color-item"><span>Primary Armor</span><input type="color" id="col-primary" /></label>
+            <label class="color-item"><span>Primary Alt</span><input type="color" id="col-primaryAlt" /></label>
+            <label class="color-item"><span>Secondary Armor</span><input type="color" id="col-secondary" /></label>
+            <label class="color-item"><span>Accent Trim</span><input type="color" id="col-accent" /></label>
+            <label class="color-item"><span>Gold Metal</span><input type="color" id="col-gold" /></label>
+            <label class="color-item"><span>Inner Frame</span><input type="color" id="col-frame" /></label>
+            <label class="color-item"><span>Emissive Glow</span><input type="color" id="col-glow" /></label>
+          </div>
+
+          <div class="slider-group" style="margin-top:14px;">
+            <div class="sg-title">Bề mặt vật liệu (PBR Studio &amp; Ink)</div>
+            <div class="slider-row"><span>Kim loại</span><input type="range" id="mat-metal" min="0" max="1" step="0.02" /><span id="v-metal">0.48</span></div>
+            <div class="slider-row"><span>Độ nhám</span><input type="range" id="mat-rough" min="0.08" max="0.95" step="0.02" /><span id="v-rough">0.34</span></div>
+            <div class="slider-row"><span>Panel Ink</span><input type="range" id="mat-ink" min="0" max="0.85" step="0.05" value="0.36" /><span id="v-ink">0.36</span></div>
+            <div class="slider-row"><span>Bloom</span><input type="range" id="mat-bloom" min="0" max="1.2" step="0.05" value="0.45" /><span id="v-bloom">0.45</span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- 6-View Blueprint Lightbox Modal -->
+  <div id="bp-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3>Bảng thiết kế 6 góc nhìn</h3>
+          <p class="sub">Dùng đối chiếu tỷ lệ 3D từ 6 góc: Front • Back • Left • Right • Top • 3/4 Hero</p>
+        </div>
+        <div class="modal-tabs">
+          <span id="bp-tabs" style="display:contents"></span>
+          <button class="tool-btn" id="btn-close-modal">✕ Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <img id="modal-bp-img" src="/assets/blueprints/valkyrie_sheet.jpg" alt="6-View Reference" />
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

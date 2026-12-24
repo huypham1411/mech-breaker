@@ -1,0 +1,212 @@
+[
+  {
+    "id": "armor_plate",
+    "file": "kitbash/armor_plate.glb",
+    "tris": 1826,
+    "bytes": 50012,
+    "size": [
+      0.436,
+      0.336,
+      0.123
+    ],
+    "bounds_min": [
+      -0.218,
+      -0.168,
+      0.0
+    ],
+    "bounds_max": [
+      0.218,
+      0.168,
+      0.123
+    ]
+  },
+  {
+    "id": "wedge_fin",
+    "file": "kitbash/wedge_fin.glb",
+    "tris": 864,
+    "bytes": 27524,
+    "size": [
+      0.1,
+      0.423,
+      0.618
+    ],
+    "bounds_min": [
+      -0.05,
+      -0.07,
+      0.0
+    ],
+    "bounds_max": [
+      0.05,
+      0.353,
+      0.618
+    ]
+  },
+  {
+    "id": "thruster",
+    "file": "kitbash/thruster.glb",
+    "tris": 2880,
+    "bytes": 83580,
+    "size": [
+      0.32,
+      0.32,
+      0.28
+    ],
+    "bounds_min": [
+      -0.16,
+      -0.16,
+      0.0
+    ],
+    "bounds_max": [
+      0.16,
+      0.16,
+      0.28
+    ]
+  },
+  {
+    "id": "missile_pod",
+    "file": "kitbash/missile_pod.glb",
+    "tris": 4364,
+    "bytes": 120064,
+    "size": [
+      0.415,
+      0.414,
+      0.342
+    ],
+    "bounds_min": [
+      -0.207,
+      -0.185,
+      0.0
+    ],
+    "bounds_max": [
+      0.207,
+      0.229,
+      0.342
+    ]
+  },
+  {
+    "id": "energy_core",
+    "file": "kitbash/energy_core.glb",
+    "tris": 2164,
+    "bytes": 61696,
+    "size": [
+      0.364,
+      0.345,
+      0.135
+    ],
+    "bounds_min": [
+      -0.182,
+      -0.172,
+      0.0
+    ],
+    "bounds_max": [
+      0.182,
+      0.172,
+      0.135
+    ]
+  },
+  {
+    "id": "v_antenna",
+    "file": "kitbash/v_antenna.glb",
+    "tris": 1428,
+    "bytes": 40396,
+    "size": [
+      0.722,
+      0.294,
+      0.09
+    ],
+    "bounds_min": [
+      -0.361,
+      -0.043,
+      0.0
+    ],
+    "bounds_max": [
+      0.361,
+      0.251,
+      0.09
+    ]
+  },
+  {
+    "id": "twin_cannon",
+    "file": "kitbash/twin_cannon.glb",
+    "tris": 2786,
+    "bytes": 79708,
+    "size": [
+      0.285,
+      0.252,
+      0.85
+    ],
+    "bounds_min": [
+      -0.142,
+      -0.095,
+      0.0
+    ],
+    "bounds_max": [
+      0.142,
+      0.157,
+      0.85
+    ]
+  },
+  {
+    "id": "sensor_visor",
+    "file": "kitbash/sensor_visor.glb",
+    "tris": 1188,
+    "bytes": 34456,
+    "size": [
+      0.373,
+      0.288,
+      0.22
+    ],
+    "bounds_min": [
+      -0.198,
+      -0.08,
+      0.0
+    ],
+    "bounds_max": [
+      0.175,
+      0.208,
+      0.22
+    ]
+  },
+  {
+    "id": "piston",
+    "file": "kitbash/piston.glb",
+    "tris": 1992,
+    "bytes": 54544,
+    "size": [
+      0.174,
+      0.52,
+      0.147
+    ],
+    "bounds_min": [
+      -0.087,
+      -0.26,
+      0.0
+    ],
+    "bounds_max": [
+      0.087,
+      0.26,
+      0.147
+    ]
+  },
+  {
+    "id": "hex_shield",
+    "file": "kitbash/hex_shield.glb",
+    "tris": 2388,
+    "bytes": 66832,
+    "size": [
+      0.538,
+      0.76,
+      0.153
+    ],
+    "bounds_min": [
+      -0.269,
+      -0.38,
+      -0.009
+    ],
+    "bounds_max": [
+      0.269,
+      0.38,
+      0.144
+    ]
+  }
+]
